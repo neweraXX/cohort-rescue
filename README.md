@@ -6,7 +6,7 @@ Cohort Rescue is an Agent Skill for Flagsmith. When a support ticket arrives aft
 
 Built for **Toggle Wars** (WeMakeDevs × Flagsmith, Nov 2026). Tracks: **Track 4 – Flagsmith Agent Skills** (main) and **Track 2 – AI Agents and Feature Flags**.
 
-> **Try it in 30 seconds (no install):** _GitHub Pages link_ — the story UI replaying data recorded from a real run.
+> **Live demo:** https://cohort-rescue.vercel.app/ — runs on a shared Flagsmith Cloud demo project, so anyone who presses *Apply* changes the demo for everyone; press *Reset story* when you finish.
 > **Demo video:** https://youtu.be/gD8vJuPREuc · Customer data is simulated; every HTTP probe and every Flagsmith API/CLI call in the recorded runs is real (self-hosted Flagsmith 2.295.2, Flagsmith CLI v2.0.0).
 
 ---
