@@ -160,16 +160,15 @@ test('live signed plan applies on a fresh instance, returns incident and still d
   assert.equal(drift.data.code, 5, JSON.stringify(drift.data));
 });
 
-test('live scenario survives missing files and state auto-resets expired rescues', async t => {
+test('live default scenario survives missing files and state auto-resets expired rescues', async t => {
+  // Live cloud mode currently serves the 12-customer default cohort. Migrated/noisy scenarios
+  // are local-only until live scenario detection is added (see README limitations).
   const x = await setup(t, { live: true });
   const first = await x.startDemo();
-  assert.equal((await first.api('/api/scenario', { name: 'migrated' })).status, 200);
   await assert.rejects(readFile(join(x.dir, 'scenario.json')), { code: 'ENOENT' });
   const second = await x.startDemo({ FLAGSMITH_API_URL: first.cfg.apiUrl });
-  assert.equal((await (await second.get('/api/customers')).json()).length, 13);
-  assert.deepEqual((await second.api('/api/plan')).data.rule, { key: 'schema', value: 'v1' });
-  assert.equal((await second.api('/api/scenario', { name: 'noisy' })).status, 200);
-  assert.match((await second.api('/api/plan')).data.message, /healthy \(quan\)/);
+  assert.equal((await (await second.get('/api/customers')).json()).length, 12);
+  assert.deepEqual((await second.api('/api/plan')).data.rule, { key: 'plan', value: 'legacy' });
   await x.change(state => {
     state.segmentPageSize = 1;
     state.segments = [{ id: 50, name: 'unrelated', rule: { key: 'x', value: 'y' } },
@@ -181,7 +180,7 @@ test('live scenario survives missing files and state auto-resets expired rescues
   assert.equal(state.mode, 'live');
   assert.equal(state.busy, false);
   assert.deepEqual((await x.read()).segments.map(s => s.id), [50]);
-  assert.equal((await second.api('/api/reset')).data.scenario, 'noisy');
+  assert.equal((await second.api('/api/reset')).data.scenario, 'default');
 });
 
 test('pure rules cover exactly 4/4 failures and 0/8 controls; stable inventory hash', async t => {

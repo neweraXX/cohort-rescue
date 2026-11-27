@@ -5,7 +5,7 @@
   "outputDirectory": ".",
   "functions": {
     "api/index.mjs": {
-      "includeFiles": "{vercel-bin/flagsmith,fixtures/scenarios/*.json,bench/agent-run.json,bench/results.json}",
+      "includeFiles": "{vercel-bin/flagsmith,fixtures/**/*.json,bench/agent-run.json,bench/results.json}",
       "maxDuration": 60
     }
   },

@@ -61,11 +61,24 @@ export async function readBatch(cfg, rows, read) {
   return values;
 }
 
+async function readFixtureIdentifiers() {
+  const { readFile } = await import('node:fs/promises');
+  const { fileURLToPath } = await import('node:url');
+  const file = fileURLToPath(new URL('../../../fixtures/customers.json', import.meta.url));
+  return JSON.parse(await readFile(file, 'utf8')).map(c => c.identifier);
+}
+
 export async function inventory(cfg, flag, { cli = client(cfg), probeFn = id => probe(cfg, id) } = {}) {
   const base = `/api/v1/environments/${encodeURIComponent(cfg.envKey)}/identities/`;
-  const identities = await listAll(cli, base, cfg.apiUrl);
+  // Live (Flagsmith Cloud): the Admin identity list returned only part of the environment in
+  // verification, so the demo cohort is read by identifier through the SDK API instead.
+  // Local self-host keeps the Admin list. Traits come from the SDK identity response either way in live.
+  const live = cfg.mode === 'live';
+  const identities = live
+    ? (await readFixtureIdentifiers()).map(identifier => ({ id: identifier, identifier }))
+    : await listAll(cli, base, cfg.apiUrl);
   const customers = await readBatch(cfg, identities, async identity => {
-    const traits = await listAll(cli, `${base}${encodeURIComponent(identity.id)}/traits/`, cfg.apiUrl);
+    const traits = live ? null : await listAll(cli, `${base}${encodeURIComponent(identity.id)}/traits/`, cfg.apiUrl);
     const sdk = await cli(['api', '--sdk', `/api/v1/identities/?identifier=${encodeURIComponent(identity.identifier)}`]);
     const state = sdk?.flags?.find(f => f.feature?.name === flag);
     if (typeof state?.enabled !== 'boolean') throw new RescueError(4, `STOP: missing SDK flag for ${identity.identifier}`);
@@ -81,7 +94,9 @@ export async function inventory(cfg, flag, { cli = client(cfg), probeFn = id => 
     }
     return {
       id: identity.id, identifier: identity.identifier,
-      traits: Object.fromEntries(traits.map(t => [t.trait_key, traitValue(t)])),
+      traits: live
+        ? Object.fromEntries((sdk.traits || []).map(t => [t.trait_key, String(t.trait_value)]))
+        : Object.fromEntries(traits.map(t => [t.trait_key, traitValue(t)])),
       enabled: state.enabled, value: state.feature_state_value ?? null,
       reason: evaluated.reason,
       // Verified on self-host 2.295.2: plain environment defaults report reason "STATIC" with

@@ -58,7 +58,10 @@ let output;
 if (command === 'api' && args.includes('--sdk')) {
   const url = new URL(args.at(-1), 'http://fake-host:8000');
   const evaluated = evaluate(url.searchParams.get('identifier'));
-  output = { flags: [{ feature: { name: evaluated.name }, enabled: evaluated.enabled, feature_state_value: null, identity: evaluated.identity }] };
+  const known = state.customers.find(c => c.identifier === url.searchParams.get('identifier'));
+  // Mirrors the real SDK identity response: flags plus the identity's traits (trait_key/trait_value).
+  const traits = Object.entries(known?.traits || {}).map(([trait_key, trait_value]) => ({ trait_key, trait_value }));
+  output = { identifier: url.searchParams.get('identifier'), traits, flags: [{ feature: { name: evaluated.name }, enabled: evaluated.enabled, feature_state_value: null, identity: evaluated.identity }] };
 } else if (command === 'api') {
   const url = new URL(subcommand, 'http://fake-host:8000');
   const deletion = url.pathname.match(/\/identities\/(\d+)\/(?:traits\/([^/]+)\/)?$/);
