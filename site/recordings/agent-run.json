@@ -1,0 +1,84 @@
+{
+ "date": "2026-11-27",
+ "model": "Claude Code (claude -p, Sonnet)",
+ "sample": false,
+ "approverNote": "approval typed by a human in the terminal",
+ "stats": {
+  "turns": 12,
+  "costUsd": 0.081,
+  "durationSec": 41,
+  "tokens": 270051,
+  "outputTokens": 1640,
+  "tokenDefinition": "input + cache-creation + cache-read + output tokens, summed over both turns"
+ },
+ "steps": [
+  {
+   "kind": "ticket",
+   "text": "SUP-1130 \u00b7 An Nguyen: Export to CSV gives me a 500 error. I have to file my books by the end of the month."
+  },
+  {
+   "kind": "tool",
+   "cmd": "skill: cohort-rescue",
+   "out": [
+    "Launching skill: cohort-rescue"
+   ]
+  },
+  {
+   "kind": "tool",
+   "cmd": "./rescue.sh inventory --flag csv_export_v2",
+   "out": [
+    "12 identities \u00b7 v2 on 12 \u00b7 failing 4 (an,chi,giang,hoa) \u00b7 healthy 8"
+   ]
+  },
+  {
+   "kind": "tool",
+   "cmd": "./rescue.sh plan --flag csv_export_v2 --report an --out /state/plan.json",
+   "out": [
+    "PLAN: plan=legacy \u00b7 rescue 4 \u00b7 controls 8",
+    "Saved: /state/plan.json",
+    "APPROVAL REQUIRED: stop here; apply only after explicit human confirmation."
+   ]
+  },
+  {
+   "kind": "agent",
+   "text": "I've produced the rescue plan and am stopping at the approval gate. I won't run apply until you confirm. SUP-1130 findings - csv_export_v2 is on for 12 identities. 4 of them fail with the 500: an, chi, giang, hoa. The other 8 work on v2. - Proposed rule: a single-trait equality rule, plan = legacy. It routes matching customers back to the old exporter (v1) and leaves everyone else on v2. - Coverage: it rescues all 4 \u2026"
+  },
+  {
+   "kind": "gate",
+   "approver": "Tom"
+  },
+  {
+   "kind": "tool",
+   "cmd": "./rescue.sh apply --plan /state/plan.json --approved-by 'tom'",
+   "out": [
+    "APPLIED: rescued 4; 8 controls unchanged",
+    "Incident saved in /state"
+   ]
+  },
+  {
+   "kind": "tool",
+   "cmd": "./rescue.sh inventory --flag csv_export_v2",
+   "out": [
+    "12 identities \u00b7 v2 on 8 \u00b7 failing 0 () \u00b7 healthy 12"
+   ]
+  },
+  {
+   "kind": "tool",
+   "cmd": "./probe.sh an chi giang hoa",
+   "out": [
+    "an 200 exporter=v1",
+    "chi 200 exporter=v1",
+    "giang 200 exporter=v1",
+    "hoa 200 exporter=v1"
+   ]
+  },
+  {
+   "kind": "result",
+   "text": "CSV export works again for all four affected customers, and the other eight are still on the new exporter. Applied on tom's approval, using the plan approved above: - Rule: customers with plan = legacy now get the old exporter (v1). - Result of apply: the helper reported \"rescued 4; 8 controls unchanged\". The incident note is saved in /state. - Probes: an, chi, giang and hoa each return 200 on v1. - Inventory \u2026"
+  }
+ ],
+ "source": [
+  "raw/stream-20261127-160730-turn1.sanitized.jsonl",
+  "raw/stream-20261127-160730-turn2.sanitized.jsonl"
+ ]
+}

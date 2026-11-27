@@ -1,0 +1,1 @@
+- ./rescue.sh <subcommand> [options] runs `node skills/cohort-rescue/scripts/rescue.mjs` (the cohort-rescue skill helper) inside the app container. Its STATE_DIR is /state.

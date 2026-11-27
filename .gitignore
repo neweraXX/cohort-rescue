@@ -1,0 +1,9 @@
+infra/.env.local
+bin/flagsmith
+node_modules/
+shots/
+.drun/
+state/
+bench/runs/
+codex/
+.DS_Store

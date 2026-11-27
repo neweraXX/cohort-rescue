@@ -1,0 +1,81 @@
+{
+  "name": "default",
+  "seedTraits": [
+    "plan",
+    "schema"
+  ],
+  "customers": [
+    {
+      "identifier": "an",
+      "name": "An Nguyen",
+      "plan": "legacy",
+      "schema": "v1"
+    },
+    {
+      "identifier": "chi",
+      "name": "Chi Tran",
+      "plan": "legacy",
+      "schema": "v1"
+    },
+    {
+      "identifier": "giang",
+      "name": "Giang Le",
+      "plan": "legacy",
+      "schema": "v1"
+    },
+    {
+      "identifier": "hoa",
+      "name": "Hoa Pham",
+      "plan": "legacy",
+      "schema": "v1"
+    },
+    {
+      "identifier": "binh",
+      "name": "Binh Vo",
+      "plan": "pro",
+      "schema": "v2"
+    },
+    {
+      "identifier": "dung",
+      "name": "Dung Ho",
+      "plan": "pro",
+      "schema": "v2"
+    },
+    {
+      "identifier": "em",
+      "name": "Em Dang",
+      "plan": "pro",
+      "schema": "v2"
+    },
+    {
+      "identifier": "khoa",
+      "name": "Khoa Bui",
+      "plan": "pro",
+      "schema": "v2"
+    },
+    {
+      "identifier": "lan",
+      "name": "Lan Do",
+      "plan": "team",
+      "schema": "v2"
+    },
+    {
+      "identifier": "minh",
+      "name": "Minh Ngo",
+      "plan": "team",
+      "schema": "v2"
+    },
+    {
+      "identifier": "nga",
+      "name": "Nga Duong",
+      "plan": "team",
+      "schema": "v2"
+    },
+    {
+      "identifier": "phuc",
+      "name": "Phuc Ly",
+      "plan": "team",
+      "schema": "v2"
+    }
+  ]
+}

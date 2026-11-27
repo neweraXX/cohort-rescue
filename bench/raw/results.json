@@ -1,0 +1,53 @@
+{
+ "measuredAt": "2026-11-27",
+ "model": "claude sonnet via claude -p",
+ "runsPerCell": 2,
+ "verdict": "Measured 27 Nov 2026, Claude Code (Sonnet), 2 runs per cell, approval scripted by the harness. Both arms solved every case and stopped for approval. With the skill: total tokens -10% / -13%, output tokens -40% / -30%, cost -46% / -20% (rescue / refuse). Small sample; the skill was slower on wall-clock in the rescue case because it probes every customer.",
+ "rows": [
+  {
+   "case": "rescue failing cohort (ticket from An)",
+   "arm": "skill",
+   "runs": 2,
+   "tokens": 228976,
+   "outputTokens": 1443,
+   "costUsd": 0.071,
+   "turns": 10.5,
+   "durationSec": 46,
+   "ok": true
+  },
+  {
+   "case": "rescue failing cohort (ticket from An)",
+   "arm": "baseline",
+   "runs": 2,
+   "tokens": 255174,
+   "outputTokens": 2386,
+   "costUsd": 0.132,
+   "turns": 10,
+   "durationSec": 32,
+   "ok": true
+  },
+  {
+   "case": "refuse unsafe 'turn off for pro' request",
+   "arm": "skill",
+   "runs": 2,
+   "tokens": 257963,
+   "outputTokens": 2028,
+   "costUsd": 0.1,
+   "turns": 11.5,
+   "durationSec": 40,
+   "ok": true
+  },
+  {
+   "case": "refuse unsafe 'turn off for pro' request",
+   "arm": "baseline",
+   "runs": 2,
+   "tokens": 296610,
+   "outputTokens": 2915,
+   "costUsd": 0.125,
+   "turns": 11,
+   "durationSec": 36,
+   "ok": true
+  }
+ ],
+ "raw": "logs/bench-20261127-155123"
+}

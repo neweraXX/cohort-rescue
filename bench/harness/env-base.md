@@ -1,0 +1,1 @@
+- ./flagsmith.sh <args> runs the official Flagsmith CLI v2.0.0, already authenticated to the self-hosted Flagsmith; project and Production environment are preset. Writes need --yes. Use `./flagsmith.sh --help` and `./flagsmith.sh <command> --help` for usage.

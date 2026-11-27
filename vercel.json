@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": ["vercel-bin/flagsmith", "fixtures/scenarios/*.json", "bench/agent-run.json", "bench/results.json"],
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/export", "destination": "/api/index" },
+    { "source": "/", "destination": "/demo/ui-v0/index.html" },
+    { "source": "/:path*", "destination": "/demo/ui-v0/:path*" }
+  ]
+}

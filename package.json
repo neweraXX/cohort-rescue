@@ -1,0 +1,7 @@
+{
+  "name": "cohort-rescue-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test test/" }
+}

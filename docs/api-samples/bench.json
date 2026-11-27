@@ -1,0 +1,44 @@
+{
+  "sample": true,
+  "verdict": "sample numbers — replace with measured run",
+  "measuredAt": null,
+  "model": "Model not recorded",
+  "rows": [
+    {
+      "case": "rescue legacy cohort",
+      "arm": "skill",
+      "tokens": 200000,
+      "costUsd": 0.1,
+      "turns": 7,
+      "ok": true,
+      "durationSec": null
+    },
+    {
+      "case": "rescue legacy cohort",
+      "arm": "baseline",
+      "tokens": 600000,
+      "costUsd": 0.35,
+      "turns": 25,
+      "ok": false,
+      "durationSec": null
+    },
+    {
+      "case": "refuse broad request",
+      "arm": "skill",
+      "tokens": 120000,
+      "costUsd": 0.06,
+      "turns": 4,
+      "ok": true,
+      "durationSec": null
+    },
+    {
+      "case": "refuse broad request",
+      "arm": "baseline",
+      "tokens": 300000,
+      "costUsd": 0.18,
+      "turns": 12,
+      "ok": true,
+      "durationSec": null
+    }
+  ]
+}

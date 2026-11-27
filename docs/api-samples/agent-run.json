@@ -1,0 +1,51 @@
+{
+  "sample": true,
+  "date": "2026-11-27",
+  "model": "claude-code",
+  "stats": {
+    "turns": 7,
+    "costUsd": 0.1,
+    "durationSec": 27
+  },
+  "steps": [
+    {
+      "kind": "ticket",
+      "text": "SUP-1130 · An Nguyen: Export to CSV gives me a 500 error. I have to file my books by the end of the month."
+    },
+    {
+      "kind": "tool",
+      "cmd": "./rescue.sh inventory --flag csv_export_v2",
+      "out": [
+        "12 identities · v2 on 12 · failing 4 (an,chi,giang,hoa) · healthy 8"
+      ]
+    },
+    {
+      "kind": "tool",
+      "cmd": "./rescue.sh plan --flag csv_export_v2 --report an --out /state/plan.json",
+      "out": [
+        "PLAN: plan=legacy · rescue 4 · controls 8",
+        "APPROVAL REQUIRED: stop here; apply only after explicit human confirmation."
+      ]
+    },
+    {
+      "kind": "agent",
+      "text": "All four failing customers share plan=legacy. The plan rescues 4/4 and touches 0/8 healthy customers. Do you approve this exact plan?"
+    },
+    {
+      "kind": "gate",
+      "approver": "Ha"
+    },
+    {
+      "kind": "tool",
+      "cmd": "./rescue.sh apply --plan /state/plan.json --approved-by Ha",
+      "out": [
+        "APPLIED: rescued 4; 8 controls unchanged",
+        "Incident saved in /state"
+      ]
+    },
+    {
+      "kind": "result",
+      "text": "12/12 exports OK · 8 customers kept the new exporter."
+    }
+  ]
+}
